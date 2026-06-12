@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THANH COFFEE - Iced Coffee Premium</title>
+    <style>
+        /* ==========================================================================
+           1. THIẾT LẬP CƠ BẢN & ĐỒNG BỘ MÀU SẮC (THEO MẪU 1)
+           ========================================================================== */
+        * {
+            margin: 0; padding: 0; box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #f6efe4; color: #333;
+            line-height: 1.6;
+            position: relative; /* Hỗ trợ định vị cho giỏ hàng nổi */
+        }
+        
+        .khung-chua {
+            max-width: 1100px; 
+            margin: 0 auto;
+            width: 100%;
+            padding: 0 15px; /* Đệm hai bên để tránh dính sát màn hình */
+        }
+        
+        .vung-noi-dung-chinh {
+            padding: 40px 0; /* Tạo khoảng cách thông thoáng phía dưới header */
+        }
+        
+        a { text-decoration: none; color: inherit; }
+
+        .nut-quay-ve {
+            display: inline-block; color: #1e130c; font-weight: 600;
+            margin-bottom: 30px; transition: color 0.3s, transform 0.3s;
+        }
+        .nut-quay-ve:hover { color: #e5a93b; transform: translateX(-5px); }
+
+        /* ==========================================================================
+           2. THANH ĐIỀU HƯỚNG TRÊN CÙNG (HEADER) - ĐỒNG BỘ MẪU 1
+           ========================================================================== */
+        .thanh-dau-trang {
+            background-color: #1e130c; /* Màu nâu đậm đặc trưng của cà phê */
+            color: #ffffff;
+            padding: 10px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .thanh-dau-linh-hoat {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-thuong-hieu {
+            font-size: 24px;
+            font-weight: bold;
+            letter-spacing: 1.5px;
+            color: #ffffff;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px; 
+        }
+
+        .anh-logo-brand {
+            height: 50px;        
+            width: auto;         
+            object-fit: contain; 
+            display: inline-block;
+        }
+
+        .logo-thuong-hieu:hover {
+            transform: scale(1.03);
+        }
+
+        .duong-dan-menu {
+            display: flex;
+            align-items: center;
+        }
+        
+        .duong-dan-menu a {
+            margin: 0 15px;
+            font-size: 15px;
+            color: #cccccc; 
+            transition: color 0.3s ease;
+        }
+
+        .duong-dan-menu a.kich-hoat {
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .duong-dan-menu a:hover {
+            color: #e5a93b; 
+        }
+
+        /* Ô TÌM KIẾM TRÊN HEADER */
+        .o-tim-kiem {
+            display: flex;
+            align-items: center;
+            gap: 8px; 
+        }
+
+        .thanh-tim-kiem-nhon {
+            width: 0;
+            opacity: 0;
+            padding: 6px 0;
+            border: none;
+            border-bottom: 2px solid #e5a93b; 
+            background: transparent;
+            color: #ffffff; 
+            outline: none;
+            font-size: 13px;
+            transition: width 0.4s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.3s ease, padding 0.3s ease;
+        }
+
+        .thanh-tim-kiem-nhon.mo-rong {
+            width: 150px; 
+            opacity: 1;
+            padding: 6px 8px; 
+        }
+
+        .bieu-tuong-tim-kiem {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .bieu-tuong-tim-kiem:hover {
+            transform: scale(1.15) rotate(10deg);
+        }
+
+        /* ==========================================================================
+           3. CÁI GIỎ HÀNG NỔI CỐ ĐỊNH (FLOATING CART) - ĐỒNG BỘ MẪU 1
+           ========================================================================== */
+        .gio-hang-co-dinh {
+            position: fixed;
+            top: 90px; /* Đẩy xuống để không đè lên Header sticky */
+            right: 40px;
+            background-color: #1e130c;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 20px rgba(30, 19, 12, 0.3);
+            cursor: pointer;
+            z-index: 999;
+            transition: transform 0.3s ease, background-color 0.3s;
+        }
+        .gio-hang-co-dinh:hover {
+            transform: scale(1.1);
+            background-color: #e5a93b;
+        }
+        .anh-icon-gio-hang {
+            width: 30px;
+            height: 30px;
+            object-fit: contain;
+        }
+        .badge-so-luong {
+            position: absolute;
+            top: -2px;
+            right: -2px;
+            background-color: #ff3b30;
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #f6efe4;
+            transition: transform 0.2s ease;
+        }
+        .hieu-ung-nay {
+            transform: scale(1.3);
+        }
+
+        /* ==========================================================================
+           4. KHU VỰC THÔNG TIN CHÍNH (ẢNH + GIÁ + SỐ LƯỢNG)
+           ========================================================================== */
+        .khoi-san-pham-chinh {
+            background-color: #fcf8f2; display: grid; grid-template-columns: 1fr 1fr;
+            gap: 50px; padding: 40px; border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(30, 19, 12, 0.05);
+            margin-bottom: 40px;
+        }
+        .vung-anh-san-pham {
+            height: 450px; overflow: hidden; border-radius: 8px;
+        }
+        .vung-anh-san-pham img {
+            width: 100%; height: 100%; object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .vung-anh-san-pham:hover img { transform: scale(1.05); }
+
+        .vung-thong-tin-mua {
+            display: flex; flex-direction: column; justify-content: center;
+        }
+        .vung-thong-tin-mua h2 { font-size: 32px; color: #1e130c; margin-bottom: 15px; }
+        
+        .gia-thanh { 
+            font-size: 26px; font-weight: bold; color: #e5a93b; 
+            margin-bottom: 20px; border-bottom: 1px dashed #ddd; padding-bottom: 15px;
+        }
+        .mo-ta-mon { font-size: 15px; color: #666; line-height: 1.6; margin-bottom: 30px; }
+
+        .bo-chon-mua { display: flex; gap: 20px; align-items: center; }
+        .khung-tang-giam {
+            display: flex; align-items: center; border: 1px solid #ddd;
+            background-color: #fff; border-radius: 25px; overflow: hidden;
+        }
+        .nut-tang-giam {
+            background: none; border: none; width: 40px; height: 45px;
+            font-size: 18px; cursor: pointer; color: #1e130c; transition: background 0.2s;
+        }
+        .nut-tang-giam:hover { background-color: #f0e6d2; }
+        .o-so-luong {
+            width: 50px; border: none; text-align: center; font-size: 16px;
+            font-weight: bold; outline: none; -moz-appearance: textfield;
+        }
+        .o-so-luong::-webkit-outer-spin-button, .o-so-luong::-webkit-inner-spin-button {
+            -webkit-appearance: none; margin: 0;
+        }
+
+        .nut-them-gio {
+            flex-grow: 1; padding: 14px; background-color: #1e130c;
+            color: #fff; border: none; border-radius: 25px; font-size: 16px;
+            font-weight: 600; cursor: pointer; transition: all 0.3s;
+            box-shadow: 0 4px 10px rgba(30, 19, 12, 0.2);
+        }
+        .nut-them-gio:hover { background-color: #e5a93b; transform: translateY(-2px); }
+
+        /* ==========================================================================
+           5. VÙNG BÌNH LUẬN & ĐÁNH GIÁ (COMMENTS)
+           ========================================================================== */
+        .vung-danh-gia-binh-luan {
+            background-color: #fcf8f2; padding: 40px; border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(30, 19, 12, 0.05); margin-bottom: 40px;
+        }
+        .tieu-de-phan-khu {
+            font-size: 20px; color: #1e130c; font-weight: bold;
+            margin-bottom: 25px; position: relative; padding-left: 12px;
+        }
+        .tieu-de-phan-khu::before {
+            content: ''; position: absolute; left: 0; top: 4px;
+            width: 4px; height: 18px; background-color: #e5a93b;
+        }
+
+        .khung-viet-binh-luan { display: flex; gap: 15px; margin-bottom: 30px; }
+        .khung-viet-binh-luan textarea {
+            flex-grow: 1; padding: 15px; border: 1px solid #ddd; border-radius: 8px;
+            outline: none; resize: none; height: 70px; font-size: 14px; transition: border 0.3s;
+        }
+        .khung-viet-binh-luan textarea:focus { border-color: #e5a93b; }
+        .nut-gui-binh-luan {
+            padding: 0 25px; background-color: #1e130c; color: white;
+            border: none; border-radius: 8px; font-weight: 600; cursor: pointer; transition: background 0.3s;
+        }
+        .nut-gui-binh-luan:hover { background-color: #e5a93b; }
+
+        .danh-sach-binh-luan { display: flex; flex-direction: column; gap: 20px; }
+        .the-binh-luan {
+            display: flex; gap: 15px; padding-bottom: 20px; border-bottom: 1px solid #eee;
+        }
+        .the-binh-luan:last-child { border-bottom: none; padding-bottom: 0; }
+        .anh-khach-hang { width: 45px; height: 45px; border-radius: 50%; object-fit: cover; }
+        .noi-dung-binh-luan h4 { font-size: 14px; color: #1e130c; margin-bottom: 4px; }
+        .ngay-dang { font-size: 11px; color: #999; margin-left: 10px; font-weight: normal; }
+        .sao-danh-gia { color: #e5a93b; font-size: 12px; margin-bottom: 5px; }
+        .noi-dung-text { font-size: 13.5px; color: #555; line-height: 1.5; }
+
+        /* ==========================================================================
+           6. KHU VỰC GỢI Ý MÓN KHÁC (RECOMMENDATIONS)
+           ========================================================================== */
+        .luoi-goi-y {
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;
+        }
+        .the-goi-y {
+            background-color: #fcf8f2; border-radius: 8px; overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02); transition: all 0.3s ease;
+        }
+        .the-goi-y:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(30,19,12,0.1); }
+        .anh-goi-y { height: 160px; overflow: hidden; }
+        .anh-goi-y img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
+        .the-goi-y:hover .anh-goi-y img { transform: scale(1.06); }
+        
+        .thong-tin-goi-y { padding: 15px; }
+        .thong-tin-goi-y h4 { font-size: 15px; color: #1e130c; margin-bottom: 6px; }
+        .thong-tin-goi-y h4:hover { color: #e5a93b; }
+        .gia-goi-y { font-size: 14px; font-weight: bold; color: #e5a93b; }
+
+        /* ==========================================================================
+           7. CHÂN TRANG (FOOTER) - ĐỒNG BỘ MẪU 1
+           ========================================================================== */
+        .chan-trang-chinh {
+            background-color: #180f09;
+            color: #8c827a;
+            padding: 50px 0;
+            font-size: 13px;
+            margin-top: 40px;
+        }
+
+        .luoi-chan-trang {
+            display: grid;
+            grid-template-columns: 1.5fr repeat(4, 1fr) 1fr;
+            gap: 20px;
+        }
+
+        .cot-chan-trang h4 {
+            color: #fff;
+            font-size: 12px;
+            margin-bottom: 15px;
+            letter-spacing: 0.5px;
+        }
+
+        .cot-chan-trang ul {
+            list-style: none;
+        }
+
+        .cot-chan-trang ul li {
+            margin-bottom: 10px;
+        }
+
+        .cot-chan-trang ul li a:hover {
+            color: #ffffff;
+            padding-left: 3px; 
+            transition: all 0.3s ease;
+        }
+
+        .bieu-tuong-mang-xa-hoi {
+            display: flex;
+            gap: 10px;
+        }
+
+        .bieu-tuong-mang-xa-hoi img {
+            width: 30px;
+            height: 30px;
+            opacity: 0.6;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+
+        .bieu-tuong-mang-xa-hoi img:hover {
+            opacity: 1;
+            transform: scale(1.25);
+        }
+
+        @keyframes hieuUngHien {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<!-- THANH ĐIỀU HƯỚNG CHUẨN MẪU 1 -->
+<header class="thanh-dau-trang">
+    <div class="khung-chua thanh-dau-linh-hoat">
+        <div class="logo-thuong-hieu">
+            <img src="images/1x/Asset 4.png" alt="Logo" class="anh-logo-brand">
+            <span>THANH COFFEE</span>
+        </div>
+        <nav class="duong-dan-menu">
+            <a href="#">Trang Chủ</a>
+            <a href="#">Cà Phê</a> 
+            <a href="#">Bánh Ngọt</a>
+            <a href="#">Cửa Hàng</a>
+            <a href="gioi-thieu.html">Giới Thiệu</a>
+            <a href="dang-nhap.html">Đăng Nhập</a>
+        </nav>
+        <div class="o-tim-kiem">
+            <input type="text" id="o-nhap-tim-kiem" class="thanh-tim-kiem-nhon" placeholder="Tìm sản phẩm...">
+            <img src="images/dm.png" alt="Tìm kiếm" class="bieu-tuong-tim-kiem" id="nut-kinh-lup">
+        </div>
+    </div>
+</header>
+
+<!-- GIỎ HÀNG NỔI ĐỊNH VỊ CHUẨN MẪU 1 -->
+<div class="gio-hang-co-dinh">
+    <img src="images/cart-icon.png" alt="Giỏ hàng" class="anh-icon-gio-hang">
+    <div class="badge-so-luong" id="tong-gio-hang">0</div>
+</div>
+
+<div class="khung-chua vung-noi-dung-chinh">
+    <a href="index.html" class="nut-quay-ve">&#10229; Quay về Trang Chủ</a>
+
+    <!-- KHỐI SẢN PHẨM CHÍNH -->
+    <section class="khoi-san-pham-chinh">
+        <div class="vung-anh-san-pham">
+            <img id="anh-san-pham" src="images/ice.jpg" alt="Iced Coffee">
+        </div>
+        <div class="vung-thong-tin-mua">
+            <h2 id="ten-san-pham">Iced Coffee Premium</h2>
+            <div class="gia-thanh" id="gia-goc" data-gia="149000">149.000 đ</div>
+            <p class="mo-ta-mon">Iced Coffee Premium mang đến hương vị nguyên bản của những hạt cà phê rang mộc thượng hạng được làm lạnh nhanh với đá tinh khiết. Thức uống giữ trọn vẹn vị đắng đậm đà tràn đầy năng lượng cùng hậu vị ngọt hậu sâu lắng, cực kỳ lý tưởng để đập tan cái nóng oi ả và khơi nguồn cảm hứng sáng tạo đột phá.</p>
+            
+            <div class="bo-chon-mua">
+                <div class="khung-tang-giam">
+                    <button class="nut-tang-giam" onclick="doiSoLuong(-1)">-</button>
+                    <input type="text" id="so-luong-mua" class="o-so-luong" value="1" readonly>
+                    <button class="nut-tang-giam" onclick="doiSoLuong(1)">+</button>
+                </div>
+                <button class="nut-them-gio" onclick="themVaoGio()">Thêm Vào Giỏ Hàng</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- VÙNG ĐÁNH GIÁ & BÌNH LUẬN -->
+    <section class="vung-danh-gia-binh-luan">
+        <h3 class="tieu-de-phan-khu">Khách Hàng Đánh Giá (2)</h3>
+        
+        <div class="khung-viet-binh-luan">
+            <textarea id="noi-dung-nhap" placeholder="Chia sẻ cảm nhận của bạn về hương vị mát lạnh của ly Iced Coffee này nhé..."></textarea>
+            <button class="nut-gui-binh-luan" onclick="dangBinhLuan()">Gửi đi</button>
+        </div>
+
+        <div class="danh-sach-binh-luan" id="vung-danh-sach">
+            <div class="the-binh-luan">
+                <img src="images/9856a9909a0e74e6386dadcf3ee003e8.jpg" alt="User" class="anh-khach-hang">
+                <div class="noi-dung-binh-luan">
+                    <h4>Chú 3 Duy <span class="ngay-dang">3 ngày trước</span></h4>
+                    <div class="sao-danh-gia">★★★★★</div>
+                    <p class="noi-dung-text">Cà phê đậm đặc, không bị loãng vị khi đá tan. Buổi trưa làm một ly tỉnh táo hẳn người, đóng gói mang đi rất chuyên nghiệp.</p>
+                </div>
+            </div>
+            <div class="the-binh-luan">
+                <img src="images/53ab5e808011af2d21a05fc5cfca3fe9.jpg" alt="User" class="anh-khach-hang">
+                <div class="noi-dung-binh-luan">
+                    <h4>Mai Trí Thức <span class="ngay-dang">1 tuần trước</span></h4>
+                    <div class="sao-danh-gia">★★★★☆</div>
+                    <p class="noi-dung-text">Vị đắng mộc rất thơm, chuẩn gu cà phê đen đá cao cấp. Sẽ tiếp tục ủng hộ quán lâu dài.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SẢN PHẨM GỢI Ý -->
+    <section class="vung-goi-y-mon">
+        <h3 class="tieu-de-phan-khu">Có Thể Bạn Sẽ Thích</h3>
+        <div class="luoi-goi-y">
+            <div class="the-goi-y">
+                <div class="anh-goi-y"><img src="images/hot.jpg" alt="Món"></div>
+                <div class="thong-tin-goi-y">
+                    <a href="chi-tiet-dalgona.html"><h4>Dalgona Coffee</h4></a>
+                    <div class="gia-goi-y">159.000 đ</div>
+                </div>
+            </div>
+            <div class="the-goi-y">
+                <div class="anh-goi-y"><img src="images/4c28e2420bf38c50120dba0cbaf42e8d.jpg" alt="Món"></div>
+                <div class="thong-tin-goi-y">
+                    <a href="l"><h4>Filter Coffee</h4></a>
+                    <div class="gia-goi-y">139.000 đ</div>
+                </div>
+            </div>
+            <div class="the-goi-y">
+                <div class="anh-goi-y"><img src="images/6b5e2e71e2701c4538b356e26e1f17c0.jpg" alt="Món"></div>
+                <div class="thong-tin-goi-y">
+                    <a href="chocolate-tiramisu.html"><h4>Chocolate Tiramisu</h4></a>
+                    <div class="gia-goi-y">250.000 đ</div>
+                </div>
+            </div>
+            <div class="the-goi-y">
+                <div class="anh-goi-y"><img src="images/2b18efb8df6219051087255c3bd475e5.jpg" alt="Món"></div>
+                <div class="thong-tin-goi-y">
+                    <a href="#"><h4>Australian Lamingtons</h4></a>
+                    <div class="gia-goi-y">280.000 đ</div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- CHÂN TRANG ĐỒNG BỘ CHUẨN MẪU 1 -->
+<footer class="chan-trang-chinh">
+    <div class="khung-chua luoi-chan-trang">
+        <div class="thuong-hieu-chan-trang">
+            <h3 class="logo-thuong-hieu">THANH COFFEE</h3>
+        </div>
+        <div class="cot-chan-trang">
+            <h4>QUY ĐỊNH & CHÍNH SÁCH</h4>
+            <ul>
+                <li><a href="#">Điều khoản sử dụng</a></li>
+                <li><a href="#">Chính sách bảo mật</a></li>
+                <li><a href="#">Chính sách Cookies</a></li>
+            </ul>
+        </div>
+        <div class="cot-chan-trang">
+            <h4>DỊCH VỤ</h4>
+            <ul>
+                <li><a href="#">Blog tin tức</a></li>
+                <li><a href="#">Đặt hàng trước</a></li>
+                <li><a href="#">Thực đơn điện tử</a></li>
+            </ul>
+        </div>
+        <div class="cot-chan-trang">
+            <h4>VỀ CHÚNG TÔI</h4>
+            <ul>
+                <li><a href="#">Tìm cửa hàng</a></li>
+                <li><a href="#">Tuyển dụng</a></li>
+                <li><a href="#">Câu chuyện thương hiệu</a></li>
+            </ul>
+        </div>
+        <div class="cot-chan-trang">
+            <h4>THÔNG TIN</h4>
+            <ul>
+                <li><a href="#">Gói dịch vụ & Giá</a></li>
+                <li><a href="#">Hợp tác kinh doanh</a></li>
+                <li><a href="#">Liên hệ</a></li>
+            </ul>
+        </div>
+        <div class="cot-chan-trang">
+            <h4>MẠNG XÃ HỘI</h4>
+            <div class="bieu-tuong-mang-xa-hoi">
+                <a href="#"><img src="images/fb.png" alt="Facebook"></a>
+                <a href="#"><img src="images/tt.png" alt="Twitter"></a>
+                <a href="#"><img src="images/you.png" alt="Instagram"></a>
+                <a href="#"><img src="images/ins.png" alt="LinkedIn"></a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Logic đóng/mở thanh tìm kiếm nhỏ trên Header (Từ Mẫu 1)
+    const nutKinhLup = document.getElementById('nut-kinh-lup');
+    const oNhapTimKiem = document.getElementById('o-nhap-tim-kiem');
+
+    nutKinhLup.addEventListener('click', function() {
+        oNhapTimKiem.classList.toggle('mo-rong');
+        if(oNhapTimKiem.classList.contains('mo-rong')) {
+            oNhapTimKiem.focus();
+        }
+    });
+
+    // Hàm cập nhật và hiển thị tổng số lượng từ localStorage lên giỏ hàng (Đồng bộ Mẫu 1)
+    function capNhatBadgeGioHang() {
+        const gioHang = JSON.parse(localStorage.getItem('gioHang')) || [];
+        const tongSoLuong = gioHang.reduce((total, item) => total + item.soLuong, 0);
+        document.getElementById('tong-gio-hang').innerText = tongSoLuong;
+    }
+
+    // Tự động đồng bộ giỏ hàng ngay khi tải trang
+    window.onload = capNhatBadgeGioHang;
+
+    // 1. Hàm tăng giảm số lượng mua hàng bằng nút bấm + -
+    function doiSoLuong(giaTriThayDoi) {
+        const oSoLuong = document.getElementById('so-luong-mua');
+        let soLuongHienTai = parseInt(oSoLuong.value);
+        
+        soLuongHienTai += giaTriThayDoi;
+        if (soLuongHienTai < 1) soLuongHienTai = 1;
+        
+        oSoLuong.value = soLuongHienTai;
+    }
+
+    // 2. Hàm xử lý thêm vào giỏ hàng (Đồng bộ LocalStorage nâng cao + Hiệu ứng của Mẫu 1)
+    function themVaoGio() {
+        const tenSP = document.getElementById('ten-san-pham').innerText;
+        const giaSP = parseInt(document.getElementById('gia-goc').getAttribute('data-gia'));
+        const anhSP = document.getElementById('anh-san-pham').getAttribute('src');
+        const oSoLuong = document.getElementById('so-luong-mua');
+        const slMua = parseInt(oSoLuong.value);
+        const badgeGioHang = document.getElementById('tong-gio-hang');
+        
+        // Lấy giỏ hàng hiện tại
+        let gioHang = JSON.parse(localStorage.getItem('gioHang')) || [];
+
+        // Kiểm tra xem sản phẩm đã có trong giỏ hàng chưa
+        const viTriTrung = gioHang.findIndex(item => item.ten === tenSP);
+
+        if (viTriTrung !== -1) {
+            gioHang[viTriTrung].soLuong += slMua;
+        } else {
+            const sanPhamMoi = {
+                ten: tenSP,
+                gia: giaSP,
+                anh: anhSP,
+                soLuong: slMua
+            };
+            gioHang.push(sanPhamMoi);
+        }
+
+        // Lưu giỏ hàng mới vào localStorage
+        localStorage.setItem('gioHang', JSON.stringify(gioHang));
+
+        // Cập nhật lại số lượng hiển thị lên icon giỏ hàng nổi
+        capNhatBadgeGioHang();
+        
+        // Hiệu ứng nảy số của Mẫu 1
+        badgeGioHang.classList.add('hieu-ung-nay');
+        setTimeout(() => {
+            badgeGioHang.classList.remove('hieu-ung-nay');
+        }, 200);
+
+        alert('Tuyệt vời! Bạn đã thêm thành công ' + slMua + ' ly ' + tenSP + ' vào giỏ hàng của THANH COFFEE.');
+        
+        // Trả số lượng ô chọn về 1
+        oSoLuong.value = 1;
+    }
+
+    // 3. Hàm tự động đăng bình luận mới (Sửa lỗi bảo mật chuỗi XSS)
+    function dangBinhLuan() {
+        const oNhap = document.getElementById('noi-dung-nhap');
+        const vanBan = oNhap.value.trim();
+        
+        if (vanBan === "") {
+            alert("Vui lòng gõ nội dung trước khi gửi bình luận bạn nhé!");
+            return;
+        }
+        
+        const vungDanhSach = document.getElementById('vung-danh-sach');
+        const theBinhLuanMoi = document.createElement('div');
+        theBinhLuanMoi.className = 'the-binh-luan';
+        theBinhLuanMoi.style.animation = "hieuUngHien 0.5s ease forwards";
+        
+        theBinhLuanMoi.innerHTML = `
+            <img src="images/423dbc4ab735062baa4e44ff6c515ac5.jpg" alt="User" class="anh-khach-hang">
+            <div class="noi-dung-binh-luan">
+                <h4>Bạn Vừa Đánh Giá <span class="ngay-dang">Vừa xong</span></h4>
+                <div class="sao-danh-gia">★★★★★</div>
+                <p class="noi-dung-text"></p>
+            </div>
+        `;
+        
+        // Sử dụng textContent để gán văn bản an toàn, chống chèn mã độc HTML
+        theBinhLuanMoi.querySelector('.noi-dung-text').textContent = vanBan;
+        
+        vungDanhSach.insertBefore(theBinhLuanMoi, vungDanhSach.firstChild);
+        oNhap.value = "";
+    }
+</script>
+</body>
+</html>

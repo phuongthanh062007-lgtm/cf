@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THANH COFFEE - Đăng Nhập & Đăng Ký</title>
+    <style>
+        /* --- CSS DÀNH RIÊNG CHO TRANG ĐĂNG NHẬP --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f6efe4; /* Màu nền kem nhạt đồng bộ trang chủ */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+        }
+
+        /* Nút quay lại trang chủ */
+        .nut-quay-lai {
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            color: #1e130c;
+            font-weight: 600;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: color 0.3s, transform 0.3s;
+        }
+        .nut-quay-lai:hover {
+            color: #e5a93b;
+            transform: translateX(-5px);
+        }
+
+        /* Khung bọc lớn chứa các form */
+        .hop-tai-khoan {
+            background-color: #fcf8f2;
+            width: 100%;
+            max-width: 450px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(30, 19, 12, 0.1);
+            overflow: hidden;
+            padding: 40px 30px;
+            position: relative;
+        }
+
+        .logo-thuong-hieu {
+            text-align: center;
+            font-size: 26px;
+            font-weight: bold;
+            color: #1e130c;
+            letter-spacing: 1.5px;
+            margin-bottom: 30px;
+        }
+
+        /* Tiêu đề của form */
+        .tieu-de-form {
+            font-size: 20px;
+            color: #1e130c;
+            font-weight: 600;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        /* Khung nhập liệu */
+        .nhom-nhap-lieu {
+            margin-bottom: 20px;
+        }
+
+        .nhom-nhap-lieu label {
+            display: block;
+            font-size: 13px;
+            color: #555;
+            margin-bottom: 6px;
+            font-weight: 500;
+        }
+
+        .nhom-nhap-lieu input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            outline: none;
+            background-color: #fff;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        .nhom-nhap-lieu input:focus {
+            border-color: #e5a93b;
+        }
+
+        /* Các liên kết phụ nhỏ */
+        .lien-ket-phu {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            margin-bottom: 25px;
+        }
+
+        .lien-ket-phu a {
+            color: #8a7667;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .lien-ket-phu a:hover {
+            color: #e5a93b;
+        }
+
+        /* Nút bấm hành động */
+        .nut-hanh-dong {
+            width: 100%;
+            padding: 14px;
+            background-color: #1e130c;
+            color: #fff;
+            border: none;
+            border-radius: 25px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.3s;
+            box-shadow: 0 4px 10px rgba(30, 19, 12, 0.2);
+        }
+
+        .nut-hanh-dong:hover {
+            background-color: #e5a93b;
+            transform: translateY(-2px);
+        }
+
+        /* Vùng chuyển đổi giữa các form */
+        .vung-chuyen-doi {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .vung-chuyen-doi a {
+            color: #e5a93b;
+            font-weight: 600;
+            text-decoration: none;
+        }
+        .vung-chuyen-doi a:hover {
+            text-decoration: underline;
+        }
+
+        /* Hiệu ứng ẩn hiện linh hoạt bằng CSS Animation */
+        .form-goc {
+            display: none;
+            animation: hieuUngHien 0.5s ease forwards;
+        }
+
+        .form-goc.dang-kich-hoat {
+            display: block;
+        }
+
+        /* ================= VÙNG THÔNG BÁO THÀNH CÔNG NGHỆ THUẬT ================= */
+        .hop-thong-bao-thanh-cong {
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        .bieu-tuong-vong-tron-tich {
+            width: 70px;
+            height: 70px;
+            background-color: #e5a93b; /* Sử dụng sắc cam nghệ thuật của quán */
+            color: white;
+            font-size: 35px;
+            line-height: 70px;
+            border-radius: 50%;
+            margin: 0 auto 20px auto;
+            display: block;
+            box-shadow: 0 6px 15px rgba(229, 169, 59, 0.3);
+        }
+
+        .hop-thong-bao-thanh-cong h3 {
+            color: #1e130c;
+            font-size: 22px;
+            margin-bottom: 12px;
+        }
+
+        .hop-thong-bao-thanh-cong p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .chu-so-dem-nguoc {
+            font-weight: bold;
+            color: #e5a93b;
+        }
+
+        @keyframes hieuUngHien {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <a href="index.html" class="nut-quay-lai">
+        &#10229; Quay lại Trang Chủ
+    </a>
+
+    <div class="hop-tai-khoan">
+        <div class="logo-thuong-hieu">THANH COFFEE</div>
+
+        <div id="form-dang-nhap" class="form-goc dang-kich-hoat">
+            <h3 class="tieu-de-form">Đăng Nhập Tài Khoản</h3>
+            <form action="#" onsubmit="return xuLyGiaLap(event)">
+                <div class="nhom-nhap-lieu">
+                    <label for="email-dn">Địa chỉ Email</label>
+                    <input type="email" id="email-dn" placeholder="Nhập email của bạn..." required>
+                </div>
+                <div class="nhom-nhap-lieu">
+                    <label for="mat-khau-dn">Mật khẩu</label>
+                    <input type="password" id="mat-khau-dn" placeholder="Nhập mật khẩu..." required>
+                </div>
+                <div class="lien-ket-phu">
+                    <label style="display: flex; align-items: center; gap: 5px; cursor: pointer;">
+                        <input type="checkbox" style="width: auto; cursor: pointer;"> Ghi nhớ tôi
+                    </label>
+                    <a href="#">Quên mật khẩu?</a>
+                </div>
+                <button type="submit" class="nut-hanh-dong">Đăng Nhập</button>
+            </form>
+            <div class="vung-chuyen-doi">
+                Chưa có tài khoản? <a href="#" onclick="chuyenForm('form-dang-ky')">Đăng ký ngay</a>
+            </div>
+        </div>
+
+        <div id="form-dang-ky" class="form-goc">
+            <h3 class="tieu-de-form">Đăng Ký Thành Viên</h3>
+            <form onsubmit="hienThanhCong(event)">
+                <div class="nhom-nhap-lieu">
+                    <label for="ho-ten">Họ và Tên</label>
+                    <input type="text" id="ho-ten" placeholder="Nhập họ tên của bạn..." required>
+                </div>
+                <div class="nhom-nhap-lieu">
+                    <label for="email-dk">Địa chỉ Email</label>
+                    <input type="email" id="email-dk" placeholder="Nhập email đăng ký..." required>
+                </div>
+                <div class="nhom-nhap-lieu">
+                    <label for="mat-khau-dk">Mật khẩu</label>
+                    <input type="password" id="mat-khau-dk" placeholder="Tạo mật khẩu bảo mật..." required>
+                </div>
+                <div class="nhom-nhap-lieu">
+                    <label for="nhap-lai-mat-khau">Xác nhận mật khẩu</label>
+                    <input type="password" id="nhap-lai-mat-khau" placeholder="Nhập lại mật khẩu..." required>
+                </div>
+                <button type="submit" class="nut-hanh-dong">Tạo Tài Khoản</button>
+            </form>
+            <div class="vung-chuyen-doi">
+                Đã có tài khoản rồi? <a href="#" onclick="chuyenForm('form-dang-nhap')">Đăng nhập ngay</a>
+            </div>
+        </div>
+
+        <div id="man-hinh-thanh-cong" class="form-goc">
+            <div class="hop-thong-bao-thanh-cong">
+                <span class="bieu-tuong-vong-tron-tich">&#10004;</span>
+                <h3>Đăng Ký Thành Công!</h3>
+                <p>Chào mừng bạn đến với cộng đồng người yêu cà phê của <strong>THANH COFFEE</strong>.<br><br>
+                Hệ thống sẽ tự động chuyển bạn về trang Đăng nhập trong <span id="so-giay" class="chu-so-dem-nguoc">3</span> giây...</p>
+                <button class="nut-hanh-dong" onclick="chuyenForm('form-dang-nhap')">Đăng nhập ngay lập tức</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Hàm chuyển đổi qua lại giữa form đăng nhập và đăng ký cơ bản
+        function chuyenForm(idFormMoi) {
+            document.querySelectorAll('.form-goc').forEach(form => {
+                form.classList.remove('dang-kich-hoat');
+            });
+            document.getElementById(idFormMoi).classList.add('dang-kich-hoat');
+        }
+
+        // Hàm kích hoạt màn hình thông báo thành công và bắt đầu đếm ngược
+        function hienThanhCong(event) {
+            event.preventDefault(); // Ngăn chặn trang bị tải lại khi submit
+            
+            // Hiện màn hình chúc mừng
+            chuyenForm('man-hinh-thanh-cong');
+            
+            // Xử lý bộ đếm ngược thời gian (3 giây)
+            let thoiGian = 3;
+            const theHienThiGiay = document.getElementById('so-giay');
+            
+            const boDemNguoc = setInterval(() => {
+                thoiGian--;
+                theHienThiGiay.textContent = thoiGian;
+                
+                if (thoiGian <= 0) {
+                    clearInterval(boDemNguoc); // Dừng bộ đếm
+                    chuyenForm('form-dang-nhap'); // Đưa người dùng về lại form đăng nhập
+                }
+            }, 1000); // 1000ms = 1 giây chạy một lần
+        }
+
+        // Hàm phụ để tránh lỗi tải lại khi ấn đăng nhập giả lập
+        function xuLyGiaLap(e) {
+            e.preventDefault();
+            alert('Đăng nhập thành công vào hệ thống THANH COFFEE!');
+        }
+    </script>
+</body>
+</html>

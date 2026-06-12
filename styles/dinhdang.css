@@ -1,0 +1,684 @@
+/* ==========================================================================
+   1. THIẾT LẬP CƠ BẢN & ĐỊNH DẠNG CHUNG
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f6efe4; /* Màu nền kem nhạt quý phái */
+    color: #333333;
+}
+
+.khung-chua {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+a {
+    text-transform: none;
+    text-decoration: none;
+    color: inherit;
+    /* Hiệu ứng mượt mà (Fade) cho tất cả các liên kết chữ */
+    transition: color 0.4s ease, background-color 0.4s ease, transform 0.4s ease;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+    /* Hiệu ứng chuyển động mượt mà cho hình ảnh khi tương tác */
+    transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1), filter 0.5s ease;
+}
+
+/* ==========================================================================
+   2. THANH ĐỀU HƯỚNG TRÊN CÙNG (HEADER)
+   ========================================================================== */
+   .thanh-dau-trang {
+            background-color: #1e130c; /* Màu nâu đậm đặc trưng của cà phê */
+            color: #ffffff;
+            padding: 10px 0; /* Thu nhỏ padding dọc lại một chút cho thanh gọn đẹp */
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.thanh-dau-linh-hoat {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo-thuong-hieu {
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    color: #ffffff;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    
+    /* BỔ SUNG: Giúp ảnh logo và chữ nằm trên cùng một hàng và căn giữa theo chiều dọc */
+    display: flex;
+    align-items: center;
+    gap: 12px; /* Khoảng cách giữa hình ảnh logo và chữ */
+}
+
+/* BỔ SUNG THÀNH PHẦN MỚI: Định dạng cho hình ảnh logo vừa vặn */
+.anh-logo-brand {
+    height: 55px;        /* Cố định chiều cao vừa tầm với thanh header */
+    width: auto;         /* Tự động co giãn chiều rộng theo tỷ lệ ảnh để không bị móp */
+    object-fit: contain; /* Đảm bảo toàn bộ logo hiển thị trọn vẹn trong khung */
+    display: inline-block;
+}
+
+/* Giữ nguyên hiệu ứng nhúc nhích nhẹ khi di chuột cho cả cụm */
+.logo-thuong-hieu:hover {
+    transform: scale(1.05);
+}
+
+/* Định dạng các chữ trong menu điều hướng */
+.duong-dan-menu a {
+    margin: 0 15px;
+    font-size: 14px;
+    color: #cccccc; /* Màu xám trắng mặc định */
+}
+
+/* Định dạng riêng cho Trang Chủ khi mới vào trang (Màu trắng sáng, không bị cam) */
+.duong-dan-menu a.kich-hoat {
+    color: #ffffff;
+    font-weight: 500;
+}
+
+/* HIỆU ỨNG DI CHUỘT: Chỉ khi rà chuột vào menu mới đổi màu vàng cam nghệ thuật */
+.duong-dan-menu a:hover {
+    color: #e5a93b; 
+}
+
+/* Định dạng ô và bọc kính lúp tìm kiếm */
+.o-tim-kiem {
+    display: flex;
+    align-items: center;
+}
+/* ==========================================================================
+  
+        /* Ô TÌM KIẾM TRÊN HEADER */
+        .o-tim-kiem {
+            display: flex;
+            align-items: center;
+            gap: 8px; 
+        }
+
+        .thanh-tim-kiem-nhon {
+            width: 0;
+            opacity: 0;
+            padding: 6px 0;
+            border: none;
+            border-bottom: 2px solid #e5a93b; 
+            background: transparent;
+            color: #ffffff; 
+            outline: none;
+            font-size: 13px;
+            transition: width 0.4s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.3s ease, padding 0.3s ease;
+        }
+
+        .thanh-tim-kiem-nhon.mo-rong {
+            width: 150px; 
+            opacity: 1;
+            padding: 6px 8px; 
+        }
+
+        .bieu-tuong-tim-kiem {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .bieu-tuong-tim-kiem:hover {
+            transform: scale(1.15) rotate(10deg);
+        }
+/* ==========================================================================
+   3. BANNER CHÍNH (HERO SECTION) - ĐÃ SỬA LỖI LỆCH NÚT VÀ CỠ CHỮ
+   ========================================================================== */
+/* Khung ngoài cùng cố định kích thước và giấu ảnh thừa */
+.banner-chinh-wrapper {
+    position: relative;
+    width: 100%;
+    height: 550px; /* Hạ độ cao xuống một chút cho vừa tầm mắt */
+    overflow: hidden;
+    background-color: #000000; 
+}
+
+/* Khung chuyển động: Dàn hàng ngang các slide bên trong */
+.banner-slider-container {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1); 
+}
+
+/* Mỗi slide chiếm trọn vẹn 100% chiều rộng của khung ngoài */
+.banner-slide {
+    flex: 0 0 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+}
+
+/* Lớp phủ tối nằm nội tại trong từng slide */
+.lop-phu-chuyen-sau {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.25); 
+}
+
+/* Giữ nội dung chữ và nút bấm luôn nằm cố định ở trên cùng */
+.lop-phu-banner {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10; 
+    display: flex;
+    align-items: center; /* Căn giữa nội dung theo chiều dọc của banner */
+}
+
+/* KHUNG CHỨA NỘI DUNG: Ép các phần tử xếp hàng dọc từ trên xuống */
+.noi-dung-banner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start; /* Canh lề trái đều cho chữ và nút */
+    text-align: left;
+}
+
+/* Chữ Xin Chào */
+.loi-chao-banner {
+    color:rgba(255,149,79,1.00) !important; 
+    font-size: 16px;
+    font-weight: 500;
+    margin-bottom: 12px;
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.6); 
+}
+
+/* CHỮ TIÊU ĐỀ ĐÃ ĐƯỢC THU NHỎ LẠI CHO VỪA VẶN */
+.chu-tieu-de-thong-minh {
+    color: #ffffff !important; 
+    mix-blend-mode: difference; 
+    font-size: 32px; /* Thu nhỏ từ 40px xuống 32px cho thanh thoát, không bị quá to */
+    font-weight: 700;
+    line-height: 1.4;
+    margin-bottom: 25px; /* Tạo khoảng cách thông thoáng với nút bấm phía dưới */
+    display: inline-block;
+}
+/* ==========================================================================
+   4. HỆ THỐNG NÚT BẤM (BUTTONS)
+   ========================================================================== */
+.nut {
+    display: inline-block;
+    padding: 12px 30px;
+    border-radius: 25px;
+    font-weight: 600;
+}
+
+/* Nút nền trắng chữ đen trên Banner */
+.nut-chinh {
+    background-color: #ffffff;
+    color: #1e130c;
+}
+/* Di chuột nút chính: Đổi nền cam, chữ trắng, nhấc nhẹ lên và đổ bóng phát sáng */
+.nut-chinh:hover {
+    background-color: #e5a93b;
+    color: #ffffff;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(229, 169, 59, 0.4);
+}
+
+/* Nút nền nâu đen */
+.nut-toi {
+    background-color: #1e130c;
+    color: #ffffff;
+}
+.nut-toi:hover {
+    background-color: #4a3b32;
+    transform: translateY(-3px);
+}
+
+/* Nút Đặt mua nhỏ trong từng thẻ sản phẩm */
+.nut-mua {
+    background-color: #1e130c;
+    color: #fff;
+    padding: 6px 14px;
+    font-size: 12px;
+    border-radius: 4px;
+    display: inline-block; /* Giúp padding bọc đều thẻ span nút */
+    transition: all 0.3s ease;
+}
+
+/* ==========================================================================
+   5. DANH MỤC SẢN PHẨM (ICONS BỐN MÓN)
+   ========================================================================== */
+.vung-danh-muc {
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    padding: 40px 0;
+}
+
+.muc-danh-muc {
+    text-align: center;
+    cursor: pointer;
+}
+
+.muc-danh-muc img {
+    width: 65px;
+    height: 65px;
+    margin-bottom: 10px;
+}
+
+/* HIỆU ỨNG ICON DANH MỤC: Bay lên trên và tăng độ sáng */
+.muc-danh-muc:hover img {
+    transform: translateY(-8px) scale(1.05);
+    filter: brightness(1.2);
+}
+/* Chữ danh mục đổi màu cam đồng bộ */
+.muc-danh-muc:hover p {
+    color: #e5a93b;
+}
+
+.muc-danh-muc p {
+    font-size: 14px;
+    font-weight: 500;
+    color: #4a3b32;
+    transition: color 0.3s ease;
+}
+
+/* ==========================================================================
+   6. KHU VỰC SẢN PHẨM & CÁC THẺ (CARDS)
+   ========================================================================== */
+.vung-san-pham {
+    padding: 40px 0;
+}
+
+.tieu-de-vung {
+    text-align: center;
+    font-size: 22px;
+    letter-spacing: 1px;
+    color: #1e130c;
+    margin-bottom: 30px;
+    font-weight: bold;
+}
+
+.khung-trinh-chieu {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.nut-mui-ten {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+}
+.nut-mui-ten img {
+    width: 30px;
+    transition: transform 0.3s ease;
+}
+.nut-mui-ten:hover img {
+    transform: scale(1.2);
+}
+
+/* Trong class .luoi-san-pham */
+.luoi-san-pham {
+    display: flex;
+    gap: 10px;
+    overflow-x: hidden; /* Ẩn thanh cuộn */
+    scroll-behavior: smooth;
+    white-space: nowrap;
+    padding-bottom: 10px; /* Thêm khoảng trống để không bị cắt bóng đổ */
+	scroll-snap-type: x mandatory; 
+    webkit-overflow-scrolling: touch;
+}
+
+/* Định dạng kích thước cố định cho mỗi thẻ sản phẩm trong Slider */
+.duong-dan-the {
+    flex: 0 0 250px; /* Cố định chiều rộng 180px cho mỗi thẻ sản phẩm */
+    max-width: 250px;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.3s ease;
+	scroll-snap-align: start;
+}
+/* Định dạng hộp chứa thẻ sản phẩm */
+.the-san-pham {
+    background-color: #fcf8f2;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* Cắt viền ảnh thừa để phục vụ hiệu ứng phóng to nội tại */
+.khung-anh-san-pham {
+    height: 200px;
+    overflow: hidden; 
+    background-color: #000;
+}
+
+.hinh-anh-san-pham {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ------ [ĐÃ SỬA] HIỆU ỨNG HOVER THEO CẤU TRÚC THẺ LIÊN KẾT MỚI ------ */
+.duong-dan-the:hover .the-san-pham {
+    transform: translateY(-5px); /* Khung hộp sản phẩm nhấc lên nhẹ */
+    box-shadow: 0 12px 25px rgba(30, 19, 12, 0.15); /* Đổ bóng nghệ thuật xuống nền */
+}
+
+.duong-dan-the:hover .hinh-anh-san-pham {
+    transform: scale(1.08); /* Hình ảnh phóng to mượt trong khung */
+    filter: contrast(1.1) saturate(1.1); /* Tăng tương phản và độ nét mộc cho đồ ăn thức uống */
+}
+
+.duong-dan-the:hover h3 {
+    color: #e5a93b; /* Tên sản phẩm đổi sang màu vàng cam */
+}
+
+.duong-dan-the:hover .nut-mua {
+    background-color: #e5a93b;
+    transform: scale(1.05);
+}
+/* ------------------------------------------------------------------ */
+
+.thong-tin-san-pham {
+    padding: 15px;
+}
+
+.thong-tin-san-pham h3 {
+    font-size: 16px;
+    color: #1e130c;
+    margin-bottom: 8px;
+    transition: color 0.3s ease;
+}
+
+.mo-ta-ngan {
+    font-size: 12px;
+    color: #777;
+    height: 36px;
+    overflow: hidden;
+    margin-bottom: 15px;
+    line-height: 1.5;
+}
+
+.chan-the-san-pham {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.gia-tien {
+    font-weight: bold;
+    color: #1e130c;
+    font-size: 14px;
+}
+
+/* ==========================================================================
+   7. BANNER KHUYẾN KHÍCH GIỮA TRANG (MIDDLE BANNER)
+   ========================================================================== */
+.banner-giua-trang {
+    background-color: #eedec9;
+    padding: 30px 0;
+    margin: 40px 0;
+    overflow: hidden;
+}
+
+.vung-giua-linh-hoat {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-align: center;
+}
+
+.noi-dung-giua h2 {
+    font-size: 28px;
+    color: #1e130c;
+    margin-bottom: 20px;
+    line-height: 1.3;
+}
+
+.anh-goc-trai img, .anh-goc-phai img {
+    max-height: 120px;
+}
+/* Hiệu ứng hai túi hạt cà phê hai góc hơi nghiêng nhẹ tạo nét sinh động */
+.banner-giua-trang:hover .anh-goc-trai img {
+    transform: translateX(-10px) rotate(-5px);
+}
+.banner-giua-trang:hover .anh-goc-phai img {
+    transform: translateX(10px) rotate(5px);
+}
+
+/* ==========================================================================
+   8. Ý KIẾN KHÁCH HÀNG (TESTIMONIALS)
+   ========================================================================== */
+.dong-chu-nho {
+    text-align: center;
+    font-style: italic;
+    color: #8a7667;
+    font-size: 14px;
+}
+
+.luoi-y-kien {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.the-y-kien {
+    background-color: #fff;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+.the-y-kien:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.07);
+}
+
+.the-noi-bat {
+    border: 1px solid #e5a93b;
+}
+
+.thong-tin-nguoi-dung {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.anh-dai-dien {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.thong-tin-nguoi-dung h4 {
+    font-size: 14px;
+    color: #1e130c;
+}
+
+.nghe-nghiep {
+    font-size: 11px;
+    color: #999;
+}
+
+.sao-danh-gia {
+    display: flex;
+    font-size: 12px; /* Kích thước ngôi sao */
+    font-family: Times; /* Hoặc font bất kỳ có hỗ trợ ký tự ngôi sao */
+}
+
+/* Sử dụng hàm lặp repeat() trong CSS pseudo-element */
+.sao-danh-gia::before {
+    /* Sử dụng ký tự ngôi sao đặc "★". 
+       Nó sẽ tự lặp lại theo giá trị của biến --rating */
+    content: "★★★★★";
+    letter-spacing: 2px;
+    color: #ffcc00; /* Màu vàng cho sao */
+    
+    /* Thủ thuật để lặp ký tự dựa trên biến số */
+    display: inline-block;
+    width: calc(var(--rating) * 1em); 
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.noi-dung-review {
+    font-size: 13px;
+    color: #555;
+    line-height: 1.6;
+}
+
+.cham-chuyen-trang {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 25px;
+}
+
+.dau-cham {
+    width: 8px;
+    height: 8px;
+    background-color: #ccc;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.dau-cham:hover, .cham-kich-hoat {
+    background-color: #1e130c;
+    width: 20px;
+    border-radius: 4px;
+}
+
+/* ==========================================================================
+   9. BANNER ĐĂNG KÝ NHẬN TIN (NEWSLETTER)
+   ========================================================================== */
+.vung-dang-ky-tin {
+    background-size: cover;
+    background-position: center;
+    padding: 60px 0;
+    text-align: center;
+}
+
+.hop-dang-ky h2 {
+    font-size: 26px;
+    color: #1e130c;
+    margin-bottom: 10px;
+}
+
+.hop-dang-ky p {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 25px;
+}
+
+.bieu-mau-dang-ky {
+    display: flex;
+    justify-content: center;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.bieu-mau-dang-ky input {
+    flex-grow: 1;
+    padding: 12px 20px;
+    border: 1px solid #ddd;
+    border-radius: 25px 0 0 25px;
+    outline: none;
+}
+
+.nut-dang-ky {
+    background-color: #1e130c;
+    color: #fff;
+    padding: 0 25px;
+    border: none;
+    border-radius: 0 25px 25px 0;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+}
+.nut-dang-ky:hover {
+    background-color: #e5a93b;
+}
+
+/* ==========================================================================
+   10. CHÂN TRANG (FOOTER)
+   ========================================================================== */
+.chan-trang-chinh {
+    background-color: #180f09;
+    color: #8c827a;
+    padding: 50px 0;
+    font-size: 13px;
+}
+
+.luoi-chan-trang {
+    display: grid;
+    grid-template-columns: 1.5fr repeat(4, 1fr) 1fr;
+    gap: 20px;
+}
+
+.cot-chan-trang h4 {
+    color: #fff;
+    font-size: 12px;
+    margin-bottom: 15px;
+    letter-spacing: 0.5px;
+}
+
+.cot-chan-trang ul {
+    list-style: none;
+}
+
+.cot-chan-trang ul li {
+    margin-bottom: 10px;
+}
+
+/* Chữ danh mục footer chuyển màu trắng và trượt nhẹ 3px sang phải đầy tinh tế */
+.cot-chan-trang ul li a:hover {
+    color: #ffffff;
+    padding-left: 3px; 
+}
+
+.bieu-tuong-mang-xa-hoi {
+    display: flex;
+    gap: 10px;
+}
+
+.bieu-tuong-mang-xa-hoi img {
+    width: 30px;
+    height: 30px;
+    opacity: 0.6;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+/* Icon mạng xã hội sáng lên và phóng lớn khi rê chuột */
+.bieu-tuong-mang-xa-hoi img:hover {
+    opacity: 1;
+    transform: scale(1.25);
+}
+
+html {
+  scroll-behavior: smooth;
+}

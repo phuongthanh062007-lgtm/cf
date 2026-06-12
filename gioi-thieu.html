@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THANH COFFEE - Giới Thiệu & Liên Hệ</title>
+    <style>
+        /* ==========================================================================
+           1. THIẾT LẬP CƠ BẢN & ĐỒNG BỘ MÀU SẮC
+           ========================================================================== */
+        * {
+            margin: 0; padding: 0; box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #f6efe4; color: #333;
+            line-height: 1.6;
+        }
+        
+        .khung-chua {
+            max-width: 1100px; 
+            margin: 0 auto;
+            width: 100%; /* Đảm bảo khung chứa luôn chiếm hết chiều rộng tối đa cho phép */
+            padding: 0 15px; /* Thêm padding đệm hai bên để không bị dính sát màn hình nhỏ */
+        }
+        
+        .vung-noi-dung-chinh {
+            padding: 40px 0; /* Tách biệt phần đệm của body cũ vào đây */
+        }
+        
+        a { text-decoration: none; color: inherit; }
+
+        /* ==========================================================================
+           2. THANH ĐIỀU HƯỚNG TRÊN CÙNG (HEADER) - ĐÃ SỬA LỖI
+           ========================================================================== */
+        .thanh-dau-trang {
+            background-color: #1e130c; /* Màu nâu đậm đặc trưng của cà phê */
+            color: #ffffff;
+            padding: 10px 0; /* Thu nhỏ padding dọc lại một chút cho thanh gọn đẹp */
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .thanh-dau-linh-hoat {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-thuong-hieu {
+            font-size: 24px;
+            font-weight: bold;
+            letter-spacing: 1.5px;
+            color: #ffffff;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px; 
+        }
+
+        /* Định dạng cho hình ảnh logo vừa vặn */
+        .anh-logo-brand {
+            height: 50px;        /* Cố định chiều cao vừa tầm với thanh header */
+            width: auto;         /* Tự động co giãn theo tỷ lệ ảnh */
+            object-fit: contain; 
+            display: inline-block;
+        }
+
+        /* Hiệu ứng nhúc nhích nhẹ khi di chuột cho cả cụm logo */
+        .logo-thuong-hieu:hover {
+            transform: scale(1.03);
+        }
+
+        /* Định dạng các chữ trong menu điều hướng */
+        .duong-dan-menu {
+            display: flex;
+            align-items: center;
+        }
+        
+        .duong-dan-menu a {
+            margin: 0 15px;
+            font-size: 15px;
+            color: #cccccc; 
+            transition: color 0.3s ease;
+        }
+
+        /* Định dạng riêng cho Trang Chủ khi mới vào trang */
+        .duong-dan-menu a.kich-hoat {
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        /* HIỆU ỨNG DI CHUỘT: Đổi màu vàng cam nghệ thuật */
+        .duong-dan-menu a:hover {
+            color: #e5a93b; 
+        }
+
+        /* HIỆU ỨNG THANH TÌM KIẾM NHỎ BÊN GÓC */
+        .o-tim-kiem {
+            display: flex;
+            align-items: center;
+            gap: 8px; 
+        }
+
+        /* Mặc định: ô tìm kiếm ẩn đi */
+        .thanh-tim-kiem-nhon {
+            width: 0;
+            opacity: 0;
+            padding: 6px 0;
+            border: none;
+            border-bottom: 2px solid #e5a93b; 
+            background: transparent;
+            color: #ffffff; 
+            outline: none;
+            font-size: 13px;
+            transition: width 0.4s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.3s ease, padding 0.3s ease;
+        }
+
+        /* Class này sẽ được JavaScript kích hoạt khi click chuột */
+        .thanh-tim-kiem-nhon.mo-rong {
+            width: 150px; 
+            opacity: 1;
+            padding: 6px 8px; 
+        }
+
+        .bieu-tuong-tim-kiem {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .bieu-tuong-tim-kiem:hover {
+            transform: scale(1.15) rotate(10deg);
+        }
+
+        /* ==========================================================================
+           3. CÁC KHU VỰC NỘI DUNG KHÁC
+           ========================================================================== */
+        .nut-quay-ve {
+            display: inline-block; color: #1e130c; font-weight: 600;
+            margin-bottom: 30px; transition: color 0.3s, transform 0.3s;
+        }
+        .nut-quay-ve:hover { color: #e5a93b; transform: translateX(-5px); }
+
+        .tieu-de-phan-khu {
+            font-size: 24px; color: #1e130c; font-weight: bold;
+            margin-bottom: 25px; position: relative; padding-left: 15px;
+            text-transform: uppercase; letter-spacing: 1px;
+        }
+        .tieu-de-phan-khu::before {
+            content: ''; position: absolute; left: 0; top: 4px;
+            width: 5px; height: 24px; background-color: #e5a93b;
+        }
+
+        /* KHU VỰC CÂU CHUYỆN & PHƯƠNG CHÂM (ABOUT US) */
+        .khoi-gioi-thieu {
+            background-color: #fcf8f2; display: grid; grid-template-columns: 1fr 1fr;
+            gap: 50px; padding: 40px; border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(30, 19, 12, 0.05);
+            margin-bottom: 40px; align-items: center;
+        }
+        .vung-anh-gioi-thieu {
+            height: 380px; overflow: hidden; border-radius: 8px;
+        }
+        .vung-anh-gioi-thieu img {
+            width: 100%; height: 100%; object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .vung-anh-gioi-thieu:hover img { transform: scale(1.03); }
+
+        .vung-noi-dung-gioi-thieu h2 {
+            font-size: 32px; color: #1e130c; margin-bottom: 20px;
+        }
+        .vung-noi-dung-gioi-thieu p {
+            font-size: 15px; color: #555; margin-bottom: 15px; text-align: justify;
+        }
+        .phuong-cham-vang {
+            background-color: #f0e6d2; padding: 15px 20px;
+            border-left: 4px solid #e5a93b; border-radius: 0 8px 8px 0;
+            font-style: italic; color: #1e130c; font-weight: 500; margin-top: 20px;
+        }
+
+        /* KHU VỰC LIÊN HỆ & BẢN ĐỒ */
+        .khoi-lien-he-gộp {
+            display: grid; grid-template-columns: 1fr 1.2fr; gap: 30px;
+            margin-bottom: 40px;
+        }
+        .the-thong-tin-giao-dich {
+            background-color: #fcf8f2; padding: 35px; border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(30, 19, 12, 0.05);
+            display: flex; flex-direction: column; gap: 25px;
+        }
+        .dong-thong-tin {
+            display: flex; align-items: flex-start; gap: 15px;
+        }
+        
+        .khung-chua-icon-anh {
+            width: 24px; height: 24px; flex-shrink: 0; margin-top: 2px;
+        }
+        .khung-chua-icon-anh img {
+            width: 100%; height: 100%; object-fit: contain;
+        }
+
+        .chi-tiet-chu h4 {
+            font-size: 16px; color: #1e130c; margin-bottom: 4px;
+        }
+        .chi-tiet-chu p {
+            font-size: 14px; color: #666;
+        }
+
+        /* Form gửi tin nhắn liên hệ */
+        .khung-form-lien-he {
+            background-color: #fcf8f2; padding: 35px; border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(30, 19, 12, 0.05);
+        }
+        .nhom-nhap-lieu {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px;
+        }
+        .o-dien-form {
+            width: 100%; padding: 12px 15px; border: 1px solid #ddd;
+            border-radius: 6px; outline: none; font-size: 14px; background-color: #fff;
+            transition: border-color 0.3s;
+        }
+        .o-dien-form:focus { border-color: #e5a93b; }
+        textarea.o-dien-form {
+            grid-column: span 2; height: 100px; resize: none;
+        }
+        .o-dien-form-don {
+            grid-column: span 2;
+        }
+        .nut-gui-form {
+            padding: 12px 30px; background-color: #1e130c; color: white;
+            border: none; border-radius: 25px; font-weight: 600; cursor: pointer;
+            transition: all 0.3s; box-shadow: 0 4px 10px rgba(30, 19, 12, 0.15);
+        }
+        .nut-gui-form:hover { background-color: #e5a93b; transform: translateY(-2px); }
+
+        /* KHU VỰC BẢN ĐỒ ĐỊNH DẠNG HÌNH ẢNH */
+        .khoi-ban-do-anh {
+            background-color: #fcf8f2; padding: 15px; border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(30, 19, 12, 0.05); overflow: hidden;
+            height: 400px; margin-bottom: 20px;
+        }
+        .khoi-ban-do-anh img {
+            width: 100%; height: 100%; object-fit: cover; border-radius: 8px;
+            display: block; transition: transform 0.3s ease;
+        }
+        .khoi-ban-do-anh:hover img { transform: scale(1.01); }
+		
+		/* 10. CHÂN TRANG (FOOTER)
+   ========================================================================== */
+.chan-trang-chinh {
+    background-color: #180f09;
+    color: #8c827a;
+    padding: 50px 0;
+    font-size: 13px;
+}
+
+.luoi-chan-trang {
+    display: grid;
+    grid-template-columns: 1.5fr repeat(4, 1fr) 1fr;
+    gap: 20px;
+}
+
+.cot-chan-trang h4 {
+    color: #fff;
+    font-size: 12px;
+    margin-bottom: 15px;
+    letter-spacing: 0.5px;
+}
+
+.cot-chan-trang ul {
+    list-style: none;
+}
+
+.cot-chan-trang ul li {
+    margin-bottom: 10px;
+}
+
+/* Chữ danh mục footer chuyển màu trắng và trượt nhẹ 3px sang phải đầy tinh tế */
+.cot-chan-trang ul li a:hover {
+    color: #ffffff;
+    padding-left: 3px; 
+}
+
+.bieu-tuong-mang-xa-hoi {
+    display: flex;
+    gap: 10px;
+}
+
+.bieu-tuong-mang-xa-hoi img {
+    width: 30px;
+    height: 30px;
+    opacity: 0.6;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+/* Icon mạng xã hội sáng lên và phóng lớn khi rê chuột */
+.bieu-tuong-mang-xa-hoi img:hover {
+    opacity: 1;
+    transform: scale(1.25);
+}
+    </style>
+</head>
+<body>
+
+<header class="thanh-dau-trang">
+    <div class="khung-chua thanh-dau-linh-hoat">
+        <div class="logo-thuong-hieu">
+            <img src="images/1x/Asset 4.png" alt="Logo" class="anh-logo-brand">
+            <span>THANH COFFEE</span>
+        </div>
+        <nav class="duong-dan-menu">
+            <a href="#">Trang Chủ</a>
+            <a href="#">Cà Phê</a>
+            <a href="#">Bánh Ngọt</a>
+            <a href="lien-he.html">Liên Hệ</a>
+            <a href="gioi-thieu.html">Giới Thiệu</a>
+            <a href="dang-nhap.html">Đăng Nhập</a>
+        </nav>
+        <div class="o-tim-kiem">
+            <input type="text" id="o-nhap-tim-kiem" class="thanh-tim-kiem-nhon" placeholder="Tìm sản phẩm...">
+            <img src="images/dm.png" alt="Tìm kiếm" class="bieu-tuong-tim-kiem" id="nut-kinh-lup">
+        </div>
+    </div>
+</header>
+
+<div class="khung-chua vung-noi-dung-chinh">
+    <a href="index.html" class="nut-quay-ve">⟵ Quay về Trang Chủ</a>
+
+    <section class="khoi-gioi-thieu">
+        <div class="vung-noi-dung-gioi-thieu">
+            <h2>CÂU CHUYỆN THANH COFFEE</h2>
+            <p>Khởi nguồn từ niềm đam mê bất tận với những hạt cà phê mộc mạc của vùng đất Tây Nguyên lộng gió, THANH COFFEE ra đời với sứ mệnh mang đến không gian thưởng thức cà phê nguyên bản, tĩnh lặng và đậm chất nghệ thuật cho mọi tâm hồn sành điệu.</p>
+            <p>Chúng tôi tỉ mỉ và khắt khe trong từng công đoạn: từ việc lựa chọn những hạt Arabica, Robusta chín mọng chất lượng cao nhất, đến kỹ thuật rang mộc thủ công nhằm giữ trọn vẹn lớp tinh chất và hương hoa quả tự nhiên nguyên thủy.</p>
+            
+            <div class="phuong-cham-vang">
+                "Phương châm của chúng tôi: Không chỉ bán một ly cà phê tỉnh táo, THANH COFFEE trao gửi một trải nghiệm đánh thức mọi giác quan và khơi nguồn cảm hứng sáng tạo đột phá trong bạn."
+            </div>
+        </div>
+        <div class="vung-anh-gioi-thieu">
+            <img src="images/videoframe_1031.png" width="540" height="960" alt="Không gian THANH COFFEE">
+        </div>
+    </section>
+	
+    <h3 class="tieu-de-phan-khu">Vị Trí Trên Bản Đồ</h3>
+    <section class="khoi-ban-do-anh">
+        <img src="images/map-preview.jpg" alt="Bản đồ vị trí THANH COFFEE">
+    </section>
+</div>
+	  <footer class="chan-trang-chinh">
+        <div class="khung-chua luoi-chan-trang">
+            <div class="thuong-hieu-chan-trang">
+                <h3 class="logo-thuong-hieu">THANH COFFEE</h3>
+            </div>
+            <div class="cot-chan-trang">
+                <h4>QUY ĐỊNH & CHÍNH SÁCH</h4>
+                <ul>
+                    <li><a href="#">Điều khoản sử dụng</a></li>
+                    <li><a href="#">Chính sách bảo mật</a></li>
+                    <li><a href="#">Chính sách Cookies</a></li>
+                </ul>
+            </div>
+            <div class="cot-chan-trang">
+                <h4>DỊCH VỤ</h4>
+                <ul>
+                    <li><a href="#">Blog tin tức</a></li>
+                    <li><a href="#">Đặt hàng trước</a></li>
+                    <li><a href="#">Thực đơn điện tử</a></li>
+                </ul>
+            </div>
+            <div class="cot-chan-trang">
+                <h4>VỀ CHÚNG TÔI</h4>
+                <ul>
+                    <li><a href="#">Tìm cửa hàng</a></li>
+                    <li><a href="#">Tuyển dụng</a></li>
+                    <li><a href="#">Câu chuyện thương hiệu</a></li>
+                </ul>
+            </div>
+            <div class="cot-chan-trang">
+                <h4>THÔNG TIN</h4>
+                <ul>
+                    <li><a href="#">Gói dịch vụ & Giá</a></li>
+                    <li><a href="#">Hợp tác kinh doanh</a></li>
+                    <li><a href="#">Liên hệ</a></li>
+                </ul>
+            </div>
+            <div class="cot-chan-trang">
+                <h4>MẠNG XÃ HỘI</h4>
+                <div class="bieu-tuong-mang-xa-hoi">
+                    <a href="#"><img src="images/fb.png" alt="Facebook"></a>
+                    <a href="#"><img src="images/tt.png" alt="Twitter"></a>
+                    <a href="#"><img src="images/you.png" alt="Instagram"></a>
+                    <a href="#"><img src="images/ins.png" alt="LinkedIn"></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+	
+
+<script>
+    // Thêm JavaScript xử lý hiệu ứng đóng/mở thanh tìm kiếm khi bấm vào kính lúp
+    const nutKinhLup = document.getElementById('nut-kinh-lup');
+    const oNhapTimKiem = document.getElementById('o-nhap-tim-kiem');
+
+    nutKinhLup.addEventListener('click', function() {
+        oNhapTimKiem.classList.toggle('mo-rong');
+        if(oNhapTimKiem.classList.contains('mo-rong')) {
+            oNhapTimKiem.focus();
+        }
+    });
+
+    function guiLienHe() {
+        const emailNhan = "phuongthanh062007@gmail.com"; 
+
+        const ten = document.getElementById('ten-lien-he').value.trim();
+        const emailKhach = document.getElementById('email-lien-he').value.trim();
+        const sdt = document.getElementById('sdt-lien-he').value.trim();
+        const noiDung = document.getElementById('noi-dung-lien-he').value.trim();
+
+        if(ten === "" || emailKhach === "" || noiDung === "") {
+            alert("Vui lòng điền đầy đủ Họ tên, Email và Lời nhắn trước khi gửi bạn nhé!");
+            return;
+        }
+
+        const tieuDeThuyetMinh = encodeURIComponent("[THANH COFFEE] Khách hàng liên hệ trực tuyến");
+        
+        let noiDungThu = `Họ và tên khách hàng: ${ten}\n`;
+        noiDungThu += `Email liên hệ: ${emailKhach}\n`;
+        if(sdt !== "") {
+            noiDungThu += `Số điện thoại: ${sdt}\n`;
+        }
+        noiDungThu += `\n--- Nội dung lời nhắn ---\n${noiDung}`;
+        
+        const noiDungThuMaHoa = encodeURIComponent(noiDungThu);
+
+        window.location.href = `mailto:${emailNhan}?subject=${tieuDeThuyetMinh}&body=${noiDungThuMaHoa}`;
+
+        document.getElementById('ten-lien-he').value = "";
+        document.getElementById('email-lien-he').value = "";
+        document.getElementById('sdt-lien-he').value = "";
+        document.getElementById('noi-dung-lien-he').value = "";
+    }
+</script>
+</body>
+</html>

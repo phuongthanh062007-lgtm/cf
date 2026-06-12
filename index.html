@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THANH COFFEE - Giao diện chính Nghệ Thuật</title>
+    <link href="styles/dinhdang.css" type="text/css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="scripts/jv.js" type="text/jscript"></script>
+</head>
+<body>
+
+    <header class="thanh-dau-trang">
+        <div class="khung-chua thanh-dau-linh-hoat">
+           <div class="logo-thuong-hieu">
+    <!-- Bạn chỉ cần nhét đường dẫn ảnh logo của bạn vào phần src dưới đây -->
+    <img src="images/1x/Asset 4.png" alt="Logo" class="anh-logo-brand">
+    <span>THANH COFFEE</span>
+</div>
+            <nav class="duong-dan-menu">
+                <a href="#" >Trang Chủ</a>
+                <a href="danh-muc-cafe">Cà Phê</a>
+                <a href="#">Bánh Ngọt</a>
+                <a href="lien-he.html">Liên Hệ</a>
+                <a href="gioi-thieu.html">Giới Thiệu</a>
+                <a href="dang-nhap.html">Đăng Nhập</a>
+            </nav>
+        <div class="o-tim-kiem">
+             <input type="text"  id="o-nhap-tim-kiem" class="thanh-tim-kiem-nhon" placeholder="Tìm sản phẩm...">
+             <img src="images/dm.png" alt="Tìm kiếm" class="bieu-tuong-tim-kiem" id="nut-kinh-lup">
+       </div>
+        </div>
+    </header>
+
+  <!-- BANNER CHÍNH - HIỆU ỨNG TRƯỢT NGANG TỰ ĐỘNG -->
+  <section class="banner-chinh-wrapper">
+        <div class="banner-slider-container" id="banner-slider">
+            <div class="banner-slide" style="background-image: url('images/bn.png');"><div class="lop-phu-chuyen-sau"></div></div>
+            <div class="banner-slide" style="background-image: url('images/bn2.png');"><div class="lop-phu-chuyen-sau"></div></div>
+            <div class="banner-slide" style="background-image: url('images/bn3.png');"><div class="lop-phu-chuyen-sau"></div></div>
+        </div>
+
+        <div class="lop-phu-banner">
+            <div class="khung-chua noi-dung-banner">
+                <p class="loi-chao-banner">Xin chào!</p>
+                <h1 class="chu-tieu-de-thong-minh">Chúng tôi phục vụ hương vị<br>cà phê đậm đà nhất thành phố!</h1>
+                <a href="#danh-muc-cafe" class="nut nut-chinh">Đặt hàng ngay</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="khung-chua vung-danh-muc">
+        <div class="muc-danh-muc">
+            <img src="images/c.png" alt="Cà phê nóng">
+            <p>Cà Phê Nóng</p>
+        </div>
+        <div class="muc-danh-muc">
+            <img src="images/ghjpng.png" alt="Cà phê đá">
+            <p>Cà Phê Đá</p>
+        </div>
+        <div class="muc-danh-muc">
+            <img src="images/gjg.png" alt="Cà phê mang đi">
+            <p>Cà Phê Ly</p>
+        </div>
+        <div class="muc-danh-muc">
+            <img src="images/t.png" alt="Tráng miệng">
+            <p>Tráng Miệng</p>
+        </div>
+    </section>
+
+   <section class="khung-chua vung-san-pham" id="danh-muc-cafe">
+        <h2 class="tieu-de-vung">CÀ PHÊ ĐẶC BIỆT CỦA CHÚNG TÔI</h2>
+        
+        <div class="khung-trinh-chieu">
+            <button class="nut-mui-ten mui-ten-truoc" id="nut-cafe-trai"><img src="images/trai.png" alt="Trước"></button>
+              
+              <div class="luoi-san-pham" id="slider-cafe">
+                <a href="chi-tiet-san-pham.html" class="duong-dan-the">
+                    <div class="the-san-pham">
+                        <div class="khung-anh-san-pham">
+                            <img src="images/4c28e2420bf38c50120dba0cbaf42e8d.jpg" alt="Lungo Coffee" class="hinh-anh-san-pham">
+                        </div>
+                        <div class="thong-tin-san-pham">
+                            <h3>Lungo Coffee</h3>
+                            <p class="mo-ta-ngan">Cà phê Espresso pha loãng, phủ một chút bọt mịn màng.</p>
+                            <div class="chan-the-san-pham">
+                                <span class="gia-tien">139.000 đ</span>
+                                <span class="nut-mua">Đặt mua</span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="chi-tiet-dalgona.html" class="duong-dan-the">
+                    <div class="the-san-pham">
+                        <div class="khung-anh-san-pham">
+                            <img src="images/hot.jpg" alt="Dalgona Coffee" class="hinh-anh-san-pham">
+                        </div>
+                        <div class="thong-tin-san-pham">
+                            <h3>Dalgona Coffee</h3>
+                            <p class="mo-ta-ngan">Cà phê sữa đánh bông mịn màng trên nền sữa tươi thơm béo.</p>
+                            <div class="chan-the-san-pham">
+                                <span class="gia-tien">159.000 đ</span>
+                                <span class="nut-mua">Đặt mua</span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="iced-coffee.html" class="duong-dan-the">
+                    <div class="the-san-pham">
+                        <div class="khung-anh-san-pham">
+                            <img src="images/ice.jpg" alt="Iced Coffee" class="hinh-anh-san-pham">
+                        </div>
+                        <div class="thong-tin-san-pham">
+                            <h3>Iced Coffee</h3>
+                            <p class="mo-ta-ngan">Cà phê đá mát lạnh nguyên chất đậm vị truyền thống.</p>
+                            <div class="chan-the-san-pham">
+                                <span class="gia-tien">149.000 đ</span>
+                                <span class="nut-mua">Đặt mua</span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="filter-coffee.html" class="duong-dan-the">
+                    <div class="the-san-pham">
+                        <div class="khung-anh-san-pham">
+                            <img src="images/885df7903b0ff6bcc94e19b67ba06338.jpg" alt="Filter Coffee" class="hinh-anh-san-pham">
+                        </div>
+                        <div class="thong-tin-san-pham">
+                            <h3>Filter Coffee</h3>
+                            <p class="mo-ta-ngan">Cà phê phin truyền thống từ hạt Premium rang mộc.</p>
+                            <div class="chan-the-san-pham">
+                                <span class="gia-tien">55.000 đ</span>
+                                <span class="nut-mua">Đặt mua</span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            
+            <button class="nut-mui-ten mui-ten-sau" id="nut-cafe-phai"><img src="images/phai.png" alt="Sau"></button>
+        </div>
+    </section>
+
+    <section class="khung-chua vung-san-pham" id="danh-muc-banh">
+        <h2 class="tieu-de-vung">BÁNH NGỌT ĐẶC BIỆT CỦA CHÚNG TÔI</h2>
+        
+        <div class="khung-trinh-chieu">
+            <button class="nut-mui-ten mui-ten-truoc" id="nut-banh-trai"><img src="images/trai.png" alt="Trước"></button>
+            
+            <div class="luoi-san-pham" id="slider-banh">
+                <a href="gulab-jamun.html" class="duong-dan-the">
+                    <div class="the-san-pham">
+                        <div class="khung-anh-san-pham">
+                            <img src="images/070684d7ee21575d262b138be7a0b549.jpg" alt="Gulab Jamun" class="hinh-anh-san-pham">
+                        </div>
+                        <div class="thong-tin-san-pham">
+                            <h3>Gulab Jamun</h3>
+                            <p class="mo-ta-ngan">Bánh sữa truyền thống chiên vàng ngâm si rô hoa hồng ngọt ngào.</p>
+                            <div class="chan-the-san-pham">
+                                <span class="gia-tien">139.000 đ</span>
+                                <span class="nut-mua">Đặt mua</span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="chocolate-tiramisu.html" class="duong-dan-the">
+                    <div class="the-san-pham">
+                        <div class="khung-anh-san-pham">
+                            <img src="images/6b5e2e71e2701c4538b356e26e1f17c0.jpg" alt="Chocolate Tiramisu" class="hinh-anh-san-pham">
+                        </div>
+                        <div class="thong-tin-san-pham">
+                            <h3>Chocolate Tiramisu</h3>
+                            <p class="mo-ta-ngan">Sự kết hợp hoàn hảo giữa kem phô mai mascarpone và bột cacao.</p>
+                            <div class="chan-the-san-pham">
+                                <span class="gia-tien">250.000 đ</span>
+                                <span class="nut-mua">Đặt mua</span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="churros.html" class="duong-dan-the">
+                    <div class="the-san-pham">
+                        <div class="khung-anh-san-pham">
+                            <img src="images/22efde7f10b7ec743dbd98a78649ab13.jpg" alt="Churros" class="hinh-anh-san-pham">
+                        </div>
+                        <div class="thong-tin-san-pham">
+                            <h3>Churros</h3>
+                            <p class="mo-ta-ngan">Bánh quẩy Tây Ban Nha giòn rụm kèm nước sốt socola đặc quánh.</p>
+                            <div class="chan-the-san-pham">
+                                <span class="gia-tien">170.000 đ</span>
+                                <span class="nut-mua">Đặt mua</span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="australian-laming.html" class="duong-dan-the">
+                    <div class="the-san-pham">
+                        <div class="khung-anh-san-pham">
+                            <img src="images/2b18efb8df6219051087255c3bd475e5.jpg" alt="Australian Lamingtons" class="hinh-anh-san-pham">
+                        </div>
+                        <div class="thong-tin-san-pham">
+                            <h3>Australian Lamingtons</h3>
+                            <p class="mo-ta-ngan">Bánh bông lan cốt dừa kiểu Úc phủ lớp socola mịn và vụn dừa.</p>
+                            <div class="chan-the-san-pham">
+                                <span class="gia-tien">280.000 đ</span>
+                                <span class="nut-mua">Đặt mua</span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            
+            <button class="nut-mui-ten mui-ten-sau" id="nut-banh-phai"><img src="images/phai.png" alt="Sau"></button>
+        </div>
+    </section>
+
+    <section class="banner-giua-trang">
+        <div class="khung-chua vung-giua-linh-hoat">
+            <div class="anh-goc-trai"><img src="images/Untitled.gif" alt="Hạt cà phê"></div> 
+            <div class="noi-dung-giua">
+                <h2>Khám phá những hạt cà phê<br>chất lượng nhất của chúng tôi</h2>
+                <a href="#" class="nut nut-toi">Khám phá sản phẩm</a>
+            </div>
+            <div class="anh-goc-phai"><img src="images/dm.gif" alt="Xúc hạt cà phê"></div>
+        </div>
+    </section>
+
+    <section class="khung-chua vung-y-kien-khach-hang">
+        <p class="dong-chu-nho">Hãy đến và tham gia cùng</p>
+        <h2 class="tieu-de-vung">NHỮNG KHÁCH HÀNG THÂN THIẾT</h2>
+        
+        <div class="luoi-y-kien">
+            <div class="the-y-kien">
+                <div class="thong-tin-nguoi-dung">
+                    <img src="images/92bfe440681a8f8beb72aef80688dbbb.jpg" alt="Khách hàng" class="anh-dai-dien">
+                    <div>
+                        <h4>Vi Rút</h4>
+                        <p class="nghe-nghiep">Freelancer</p>
+                    </div>
+                    <div class="sao-danh-gia" style="--rating: 4;"></div>
+                </div>
+                <p class="noi-dung-review">"Tôi ghé quán ngẫu nhiên thôi nhưng thực sự bất ngờ. Hương vị Capuccino rất chuẩn, không gian ấm cúng, giá cả lại vô cùng hợp lý."</p>
+            </div>
+            <div class="the-y-kien the-noi-bat">
+                <div class="thong-tin-nguoi-dung">
+                    <img src="images/423dbc4ab735062baa4e44ff6c515ac5.jpg" alt="Khách hàng" class="anh-dai-dien">
+                    <div>
+                        <h4>Đỗ Nam Trung</h4>
+                        <p class="nghe-nghiep">Doanh nhân</p>
+                    </div>
+                    <div class="sao-danh-gia" style="--rating: 5;"></div>
+                </div>
+                <p class="noi-dung-review">"Tôi đã đặt mua hạt cà phê ở đây suốt nhiều năm qua. Chất lượng hạt luôn đồng đều, dịch vụ chăm sóc khách hàng cực kỳ tốt."</p>
+            </div>
+            <div class="the-y-kien">
+                <div class="thong-tin-nguoi-dung">
+                    <img src="images/b0155799af036dea0a5d0bcb15794c89.jpg" alt="Khách hàng" class="anh-dai-dien">
+                    <div>
+                        <h4>Chị Hồng</h4>
+                        <p class="nghe-nghiep">Quản lý</p>
+                    </div>
+                    <div class="sao-danh-gia" style="--rating: 5;"></div>
+                </div>
+                <p class="noi-dung-review">"Cà phê ngon nha, chị rất thích , shipper đẹp trai nhiệt tình"</p>
+            </div>
+        </div>
+        <div class="cham-chuyen-trang">
+            <span class="dau-cham"></span>
+            <span class="dau-cham cham-kich-hoat"></span>
+            <span class="dau-cham"></span>
+        </div>
+    </section>
+
+    <section class="vung-dang-ky-tin" style="background-image: url('images/newsletter-bg.jpg');">
+        <div class="khung-chua hop-dang-ky">
+            <h2>Tham gia ngay để nhận ưu đãi 15%!</h2>
+            <p>Đăng ký nhận thông tin ưu đãi và các sự kiện mới nhất từ chúng tôi.</p>
+            <form class="bieu-mau-dang-ky">
+                <input type="email" placeholder="Nhập địa chỉ email của bạn..." required>
+                <button type="submit" class="nut-dang-ky">Đăng ký</button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="chan-trang-chinh">
+        <div class="khung-chua luoi-chan-trang">
+            <div class="thuong-hieu-chan-trang">
+                <h3 class="logo-thuong-hieu">THANH COFFEE</h3>
+            </div>
+            <div class="cot-chan-trang">
+                <h4>QUY ĐỊNH & CHÍNH SÁCH</h4>
+                <ul>
+                    <li><a href="#">Điều khoản sử dụng</a></li>
+                    <li><a href="#">Chính sách bảo mật</a></li>
+                    <li><a href="#">Chính sách Cookies</a></li>
+                </ul>
+            </div>
+            <div class="cot-chan-trang">
+                <h4>DỊCH VỤ</h4>
+                <ul>
+                    <li><a href="#">Blog tin tức</a></li>
+                    <li><a href="#">Đặt hàng trước</a></li>
+                    <li><a href="#">Thực đơn điện tử</a></li>
+                </ul>
+            </div>
+            <div class="cot-chan-trang">
+                <h4>VỀ CHÚNG TÔI</h4>
+                <ul>
+                    <li><a href="#">Tìm cửa hàng</a></li>
+                    <li><a href="#">Tuyển dụng</a></li>
+                    <li><a href="#">Câu chuyện thương hiệu</a></li>
+                </ul>
+            </div>
+            <div class="cot-chan-trang">
+                <h4>THÔNG TIN</h4>
+                <ul>
+                    <li><a href="#">Gói dịch vụ & Giá</a></li>
+                    <li><a href="#">Hợp tác kinh doanh</a></li>
+                    <li><a href="#">Liên hệ</a></li>
+                </ul>
+            </div>
+            <div class="cot-chan-trang">
+                <h4>MẠNG XÃ HỘI</h4>
+                <div class="bieu-tuong-mang-xa-hoi">
+                    <a href="#"><img src="images/fb.png" alt="Facebook"></a>
+                    <a href="#"><img src="images/tt.png" alt="Twitter"></a>
+                    <a href="#"><img src="images/you.png" alt="Instagram"></a>
+                    <a href="#"><img src="images/ins.png" alt="LinkedIn"></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+	
+	
+  <!-- chatbot -->
+   <div id="chat-bubble" style="position: fixed; bottom: 30px; right: 30px; width: 60px; height: 60px; background: #1e130c; cursor: move; z-index: 99999; box-shadow: 0 5px 15px rgba(0,0,0,0.3); border-radius: 50%; overflow: hidden; display: flex; align-items: center; justify-content: center;">
+    <img src="LINK_ANH_CUA_BAN_O_DAY" alt="Chat" style="width: 100%; height: 100%; object-fit: cover;">
+</div>
+
+<div id="chat-box" style="display: none; position: fixed; bottom: 100px; right: 30px; width: 300px; height: 400px; background: white; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.2); z-index: 99998; flex-direction: column; overflow: hidden;">
+    <div style="background: #1e130c; color: white; padding: 10px; font-weight:bold;">THANH COFFEE <span onclick="document.getElementById('chat-box').style.display='none'" style="float:right; cursor:pointer;">✖</span></div>
+    <div id="chat-messages" style="flex: 1; padding: 10px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px;"></div>
+    <input type="text" id="user-input" placeholder="Gõ rồi Enter để gửi..." style="padding: 10px; border: none; border-top: 1px solid #ccc;">
+</div>
+<script>
+	
+    // Xử lý đóng/mở thanh tìm kiếm nhỏ trên Header
+    const nutKinhLup = document.getElementById('nut-kinh-lup');
+    const oNhapTimKiem = document.getElementById('o-nhap-tim-kiem');
+
+    nutKinhLup.addEventListener('click', function() {
+        oNhapTimKiem.classList.toggle('mo-rong');
+        if(oNhapTimKiem.classList.contains('mo-rong')) {
+            oNhapTimKiem.focus();
+        }
+    });
+	
+
+    const bubble = document.getElementById('chat-bubble');
+    const box = document.getElementById('chat-box');
+    const input = document.getElementById('user-input');
+    const chat = document.getElementById('chat-messages');
+    let isMoving = false;
+
+    // 1. Logic Kéo thả
+    bubble.onmousedown = (e) => {
+        isMoving = false;
+        let shiftX = e.clientX - bubble.getBoundingClientRect().left;
+        let shiftY = e.clientY - bubble.getBoundingClientRect().top;
+        function move(e) { 
+            isMoving = true; 
+            bubble.style.left = (e.clientX - shiftX) + 'px';
+            bubble.style.top = (e.clientY - shiftY) + 'px';
+            bubble.style.right = 'auto'; bubble.style.bottom = 'auto';
+        }
+        document.addEventListener('mousemove', move);
+        document.onmouseup = () => document.removeEventListener('mousemove', move);
+    };
+
+    // 2. Click mở khung
+    bubble.onclick = () => { if (!isMoving) box.style.display = box.style.display === 'none' ? 'flex' : 'none'; };
+
+    // 3. Xử lý Enter
+    input.addEventListener('keypress', function (e) {
+        if (e.key === 'Enter' && this.value.trim() !== "") {
+            let userText = this.value;
+            chat.innerHTML += `<div><b>Bạn:</b> ${userText}</div>`;
+            this.value = "";
+            
+            // Logic phản hồi
+            setTimeout(() => {
+                let reply = "Xin lỗi, mời bạn gọi 090x.xxx.xxx để hỗ trợ.";
+                if(userText.toLowerCase().includes("chào")) reply = "Chào bạn! Mình có thể giúp gì cho Thanh Coffee hôm nay?";
+                if(userText.toLowerCase().includes("uống")) reply = "Mình gợi ý Dalgona Coffee đậm đà nhé!";
+				if(userText.toLowerCase().includes("ăn")) reply = "Bạn có sở thích gì đặc biệt không?!";
+				if(userText.toLowerCase().includes("ngọt")) reply = "Tiramisu chocolatte sẽ rất phù hợp với bạn đấy!";
+				if(userText.toLowerCase().includes("mặn")) reply = "Uống nước biển đi!";
+				if(userText.toLowerCase().includes("tiểu đường")) reply = "Vậy cút!";
+				if(userText.toLowerCase().includes("ship không?")) reply = "Riêng mày thì cút!";
+                chat.innerHTML += `<div><b>Thanh:</b> ${reply}</div>`;
+                chat.scrollTop = chat.scrollHeight;
+            }, 500);
+        }
+    });
+	
+	
+	
+	
+	// --- LOGIC TỰ ĐỘNG TRƯỢT NGANG BANNER (ĐÃ SỬA LỖI ĐỨNG IM) ---
+    const bannerSlider = document.getElementById('banner-slider');
+    const bannerSlides = document.querySelectorAll('.banner-slide');
+    let currentBannerSlide = 0;
+    const bannerInterval = 4000; // Cứ mỗi 4 giây sẽ trượt ảnh
+
+    function autoSlideBanner() {
+        if (!bannerSlider || bannerSlides.length === 0) return; // Phòng lỗi nếu không tìm thấy thẻ
+        
+        // Tăng index slide lên 1, nếu vượt quá số lượng ảnh thì quay về 0
+        currentBannerSlide = (currentBannerSlide + 1) % bannerSlides.length;
+        
+        // Dịch chuyển khung chứa ảnh sang trái dựa trên số index (-0%, -100%, -200%)
+        bannerSlider.style.transform = `translateX(-${currentBannerSlide * 100}%)`;
+    }
+
+    // Kích hoạt vòng lặp chạy tự động
+    setInterval(autoSlideBanner, bannerInterval);
+</script>
+	
+</body>
+</html>
